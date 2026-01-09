@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sản Phẩm  - VietGangZ</title>
+<link rel="stylesheet" href="style.css">
+<header>
+    <div class="logo"> 
+      <img src="img/vietgang.png" alt="VietGangZ">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">TRANG CHỦ</a></li>
+        <li><a href="gioithieu.html">GIỚI THIỆU</a></li>
+        <li><a href="sanpham.html">SẢN PHẨM</a></li>
+        <li><a href="tintuc.html">TIN TỨC</a></li>
+        <li><a href="doitac.html">ĐỐI TÁC</a></li>
+        <li><a href="lienhe.html">LIÊN HỆ</a></li>
+      </ul>
+    </nav>
+  </header>
+<style>
+  /* reset nhẹ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; color:#222; background:#fff; }
+
+  /* container */
+  .wrap {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+  }
+
+  /* heading */
+  .shop-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom: 20px;
+  }
+  .shop-header h1 { font-size:22px; color:#222; }
+
+  /* product grid */
+  .products {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+
+  /* product card */
+  .product {
+    background:#fff;
+    border-radius:10px;
+    overflow:visible;
+    padding:18px;
+    text-align:center;
+    position:relative;
+    transition: transform .25s ease, box-shadow .25s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+  }
+
+  /* image wrapper so we can position badge and sold overlay */
+  .img-wrap {
+    position: relative;
+    width:100%;
+    height: 260px; /* khung ảnh */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: #fff;
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* giữ tỉ lệ, ko cắt */
+    display:block;
+  }
+
+  /* discount badge (circle) */
+  .badge {
+    position:absolute;
+    top:14px;
+    left:14px;
+    background:#d67a57;
+    color:#fff;
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:14px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+
+  /* sold overlay (centered translucent band) */
+  .sold {
+    position:absolute;
+    left:0;
+    right:0;
+    bottom: 40%;
+    margin:auto;
+    width:80%;
+    transform: translateY(0);
+    background: rgba(255,255,255,0.85);
+    padding:18px 10px;
+    border-radius:6px;
+    text-align:center;
+    font-weight:700;
+    color:#222;
+    letter-spacing:1px;
+    display:none; /* mặc định ẩn */
+  }
+  /* class to show sold */
+  .product.sold .sold { display:block; }
+
+  /* content under image */
+  .meta {
+    padding-top:16px;
+  }
+  .tag-sale {
+    font-size:11px;
+    color:#999;
+    letter-spacing:1px;
+    margin-bottom:8px;
+    text-transform:uppercase;
+  }
+  .title {
+    font-size:15px;
+    color:#222;
+    margin-bottom:10px;
+    min-height:40px;
+  }
+  .price {
+    font-weight:700;
+    color:#111;
+    margin-bottom:12px;
+  }
+  .price .old {
+    color:#999;
+    font-weight:600;
+    text-decoration:line-through;
+    margin-right:8px;
+    font-size:13px;
+  }
+
+  .btn {
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:13px;
+    text-decoration:none;
+    border:2px solid #2b4b66;
+    color:#2b4b66;
+    background: transparent;
+  }
+  .btn.read {
+    border-color:#2b4b66;
+  }
+
+  /* responsive */
+  @media (max-width: 980px) {
+    .products { grid-template-columns: repeat(2,1fr); }
+    .img-wrap { height: 220px; }
+  }
+  @media (max-width: 600px) {
+    .products { grid-template-columns: 1fr; gap: 18px; }
+    .img-wrap { height: 300px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="shop-header">
+    <h1>Sản Phẩm</h1>
+    <div>Showing 1–24 of 52 results</div>
+  </div>
+
+  <div class="products">
+
+
+    <!-- Product 2 (in stock) -->
+    <div class="product">
+      <div class="img-wrap">
+        <div class="badge">-10%</div>
+        <img src="img/anh 6.png" alt="product2">
+      </div>
+
+      <div class="meta">
+        <div class="tag-sale">SALE</div>
+        <div class="title"><em>BALO Primary Black</em> Backpack 2 in 1</div>
+        <div class="price">
+          <span class="old">659.000₫</span>
+          <span class="new">593.000₫</span>
+        </div>
+        <a class="btn read" href="chitietsanpham.html">ĐỌC TIẾP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="img-wrap">
+        <div class="badge">-10%</div>
+        <img src="img/anh 6.png" alt="product2">
+      </div>
+
+      <div class="meta">
+        <div class="tag-sale">SALE</div>
+        <div class="title"><em>BALO Primary Black</em> Backpack 2 in 1</div>
+        <div class="price">
+          <span class="old">659.000₫</span>
+          <span class="new">593.000₫</span>
+        </div>
+        <a class="btn read" href="chitietsanpham.html">ĐỌC TIẾP</a>
+      </div>
+    </div>
+
+<div class="product">
+      <div class="img-wrap">
+        <div class="badge">-10%</div>
+        <img src="img/anh 6.png" alt="product2">
+      </div>
+
+      <div class="meta">
+        <div class="tag-sale">SALE</div>
+        <div class="title"><em>BALO Primary Black</em> Backpack 2 in 1</div>
+        <div class="price">
+          <span class="old">659.000₫</span>
+          <span class="new">593.000₫</span>
+        </div>
+        <a class="btn read" href="chitietsanpham.html">ĐỌC TIẾP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="img-wrap">
+        <div class="badge">-10%</div>
+        <img src="img/anh 6.png" alt="product2">
+      </div>
+
+      <div class="meta">
+        <div class="tag-sale">SALE</div>
+        <div class="title"><em>BALO Primary Black</em> Backpack 2 in 1</div>
+        <div class="price">
+          <span class="old">659.000₫</span>
+          <span class="new">593.000₫</span>
+        </div>
+        <a class="btn read" href="chitietsanpham.html">ĐỌC TIẾP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="img-wrap">
+        <div class="badge">-10%</div>
+        <img src="img/anh 6.png" alt="product2">
+      </div>
+
+      <div class="meta">
+        <div class="tag-sale">SALE</div>
+        <div class="title"><em>BALO Primary Black</em> Backpack 2 in 1</div>
+        <div class="price">
+          <span class="old">659.000₫</span>
+          <span class="new">593.000₫</span>
+        </div>
+        <a class="btn read" href="chitietsanpham.html">ĐỌC TIẾP</a>
+      </div>
+    </div>
+
+    <div class="product">
+      <div class="img-wrap">
+        <div class="badge">-10%</div>
+        <img src="img/anh 6.png" alt="product2">
+      </div>
+
+      <div class="meta">
+        <div class="tag-sale">SALE</div>
+        <div class="title"><em>BALO Primary Black</em> Backpack 2 in 1</div>
+        <div class="price">
+          <span class="old">659.000₫</span>
+          <span class="new">593.000₫</span>
+        </div>
+        <a class="btn read" href="chitietsanpham.html">ĐỌC TIẾP</a>
+      </div>
+    </div>
+   
+
+    <!-- Bạn có thể copy block .product để thêm nhiều sản phẩm -->
+  </div>
+</div>
+
+</body>
+</html>
+</section>
+   <footer>
+    <div class="footer-content">
+      <div class="info">
+        <h4>THÔNG TIN CHUNG</h4>
+        <p><strong>CÔNG TY TNHH VietGangZ</strong></p>
+        <p>📞 061228386</p>
+        <p>✉️ VietGangZ@Gmail.vn</p>
+        <p>📍 Số 1 Đại Thanh,Thanh Trì,Hà Nội</p>
+      </div>
+
+      <div class="about">
+        <h4>VỀ CHÚNG TÔI</h4>
+        <ul>
+          <li><a href="gioithieu.html">Giới thiệu</a></li>
+          <li><a href="sanpham.html">Sản phẩm</a></li>
+          <li><a href="tintuc.html">Tin tức</a></li>
+          <li><a href="doitac.html">Đối tác</a></li>
+          <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+      </div>
+
+      <div class="social">
+        <h4>KẾT NỐI VỚI CHÚNG TÔI</h4>
+        <div class="icons">
+          <a href="#"><img src="img/FB.png" alt=""></a>
+          <a href="#"><img src="img/yt.png" alt=""></a>
+          <a href="#"><img src="img/ig.png" alt=""></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © Bản quyền thuộc về VietGangZ | Thiết kế bởi Sinh viên CNTT
+    </div>
+  </footer>
+</body>
+</html>
